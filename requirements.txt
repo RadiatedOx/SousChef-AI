@@ -1,0 +1,8 @@
+google-genai
+SpeechRecognition
+pyttsx3
+faster-whisper
+youtube-transcript-api
+customtkinter
+python-dotenv
+pyaudio
