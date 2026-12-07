@@ -112,15 +112,15 @@ def get_recipe_steps(user_input):
 
 def route_voice_command(user_speech, current_step, full_recipe):
     """AI Agent: Decides if Mom wants to navigate, manage a timer, or ask a cooking question."""
-    # 1. Close app ONLY when explicitly asked (never on the single word "stop")
+   
     if any(w in user_speech for w in ["close app", "exit app", "quit", "exit", "goodbye"]):
         return {"intent": "stop"}
 
-    # 2. Cancel timer on "stop", "stop timer", "cancel timer", etc.
+   
     if any(w in user_speech for w in ["cancel timer", "stop timer", "stop the timer", "clear timer", "delete timer"]) or user_speech.strip() in ["stop", "cancel"]:
         return {"intent": "cancel_timer"}
 
-    # 3. Fast local navigation shortcuts (0ms latency)
+  
     if any(w in user_speech for w in ["next", "text", "done", "continue", "forward"]):
         return {"intent": "next"}
     if any(w in user_speech for w in ["repeat", "again", "pardon", "receipt", "say that"]):
@@ -130,7 +130,7 @@ def route_voice_command(user_speech, current_step, full_recipe):
     ]):
         return {"intent": "back"}
 
-    # 4. Complex requests (starting new timers or mid-recipe Q&A)
+   
     prompt = f"""
     You are a smart kitchen voice agent. Analyze what Mom just said: "{user_speech}"
     Current recipe step: "{current_step}"
