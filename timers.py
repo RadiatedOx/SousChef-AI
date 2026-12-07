@@ -32,7 +32,7 @@ class TimerManager:
             with self._lock:
                 timer_obj["remaining"] -= 1
 
-        # If canceled early, exit silently without ringing
+        
         if not timer_obj["active"]:
             return
 
