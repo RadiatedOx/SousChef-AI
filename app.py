@@ -22,7 +22,7 @@ class KitchenAssistantApp(ctk.CTk):
         self.current_index = 0
         self.running = True
 
-        # 1. TOP BAR: YouTube Link / Dish Input
+       
         top_frame = ctk.CTkFrame(self)
         top_frame.pack(side="top", fill="x", padx=20, pady=(15, 10))
 
@@ -43,7 +43,7 @@ class KitchenAssistantApp(ctk.CTk):
         )
         self.load_btn.pack(side="right", padx=(0, 10), pady=10)
 
-        # 2. BOTTOM BAR: Pack BEFORE middle frame so buttons NEVER disappear
+        
         btn_frame = ctk.CTkFrame(self)
         btn_frame.pack(side="bottom", fill="x", padx=20, pady=(10, 15))
 
@@ -56,7 +56,7 @@ class KitchenAssistantApp(ctk.CTk):
                 side="left", expand=True, fill="x", padx=10, pady=10
             )
 
-        # 3. MAIN CONTENT: Step Display + Timers Sidebar
+        
         mid_frame = ctk.CTkFrame(self, fg_color="transparent")
         mid_frame.pack(side="top", fill="both", expand=True, padx=20, pady=5)
 
@@ -82,7 +82,7 @@ class KitchenAssistantApp(ctk.CTk):
         )
         self.step_text.pack(expand=True, fill="both", padx=25, pady=15)
 
-        # Right: Active Timers Panel
+       
         timer_panel = ctk.CTkFrame(mid_frame, width=250)
         timer_panel.pack(side="right", fill="y")
         timer_panel.pack_propagate(False)
@@ -129,7 +129,7 @@ class KitchenAssistantApp(ctk.CTk):
             speak("I couldn't extract steps from that. Please try another dish or link.")
             return
 
-        # Put EACH ingredient on its own separate card, followed by EACH step in exact order
+        
         ordered_cards = []
         for idx, ing in enumerate(ingredients, start=1):
             ordered_cards.append(f"Ingredient {idx} of {len(ingredients)}: {ing}")
