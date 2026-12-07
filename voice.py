@@ -8,7 +8,7 @@ whisper_model = WhisperModel("base", device="cpu", compute_type="int8")
 
 recognizer = sr.Recognizer()
 recognizer.dynamic_energy_threshold = False
-recognizer.pause_threshold = 0.45          # Snaps immediately after you finish speaking
+recognizer.pause_threshold = 0.45         
 recognizer.non_speaking_duration = 0.25
 
 with sr.Microphone(device_index=1) as source:
@@ -30,7 +30,7 @@ def speak(text):
 
     try:
         engine = pyttsx3.init('sapi5')
-        engine.setProperty('rate', 165)  # Slightly brisker, natural pace
+        engine.setProperty('rate', 165)  
         engine.setProperty('volume', 1.0)
         voices = engine.getProperty('voices')
         if len(voices) > 1:
@@ -47,19 +47,19 @@ def listen(is_command=True):
     with sr.Microphone(device_index=1) as source:
         try:
             if not is_command:
-                # 1. DISH NAME MODE: Give 7 seconds
+                
                 audio = recognizer.listen(source, timeout=7, phrase_time_limit=8)
                 try:
                     query = recognizer.recognize_google(audio, language="en-IN").strip().lower()
                 except sr.UnknownValueError:
-                    # Fallback to Gujarati recognizer on the SAME audio clip for regional dishes
+                   
                     query = recognizer.recognize_google(audio, language="gu-IN").strip()
 
                 if query:
                     print(f"Dish heard: {query}")
                 return query
 
-            # 2. COMMAND MODE: Fast local Whisper for 'next', 'back', 'repeat', 'timer'
+           
             audio = recognizer.listen(source, timeout=3, phrase_time_limit=4)
             wav_bytes = io.BytesIO(audio.get_wav_data(convert_rate=16000, convert_width=2))
             segments, _ = whisper_model.transcribe(
